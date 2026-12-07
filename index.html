@@ -1,116 +1,76 @@
 <!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- 这行代码是死命令：强制禁止任何浏览器翻译网页！保护 C、C++、Linux 标签和动画不被破坏！ -->
-    <meta name="google" content="notranslate">
-    <title>我是全杭州最忧郁的人</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { 
-            margin: 0; padding: 0; 
-            background-color: #101c2e; 
-            color: #e2e8f0; 
-            font-family: sans-serif; 
-            overflow-x: hidden; 
-            position: relative;
-        }
-        
-        /* 👇 使用纯 CSS 实现下雨，100% 不会卡死或被屏蔽 */
-        .rain-container {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .drop {
-            position: absolute;
-            top: -30px; /* 从屏幕上方开始 */
-            width: 1px;
-            background: #a0d2ff;
-            border-radius: 0 0 2px 2px;
-            /* 使用 CSS 动画 */
-            animation: fall linear infinite;
-        }
-
-        @keyframes fall {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(110vh); } /* 落到屏幕下方 */
-        }
-
-        .container { 
-            position: relative; 
-            z-index: 1; 
-            max-width: 600px; 
-            margin: 0 auto; 
-            padding: 40px 20px; 
-            background: rgba(16, 28, 46, 0.4); /* 稍微加点底色保护文字 */
-        }
-        
-        .section-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 3px solid #0a111a; display: block; color: #fff; line-height: 1.5; }
-        .sub-title-text { font-size: 1rem; font-weight: normal; color: #94a3b8; display: inline-block; margin-top: 5px; }
-        .profile-list { list-style: none; padding: 0; font-size: 1.1rem; line-height: 1.8; color: #cbd5e1; }
-        .profile-list > li { margin-bottom: 15px; padding-left: 20px; position: relative; }
-        .profile-list > li::before { content: '•'; position: absolute; left: 0; color: #4ade80; font-size: 1.5rem; top: 2px; }
-        .sub-list { list-style: none; padding-left: 0; color: #94a3b8; font-size: 0.95rem; font-style: italic; }
-        
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-        .skill-tag { padding: 6px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: bold; display: inline-block; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-        .skill-c { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
-        .skill-cpp { background: linear-gradient(135deg, #00599c, #2b76b9); }
-        .skill-py { background: linear-gradient(135deg, #1e4a70, #3776ab); }
-        .skill-note { font-size: 1.05rem; font-weight: bold; margin-top: 5px; margin-bottom: 20px; background: linear-gradient(90deg, #38bdf8, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
-
-        .contact-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin-top: 10px; }
-        .contact-text { color: #94a3b8; margin-bottom: 15px; font-size: 0.95rem; }
-        .qq-link { display: flex; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; text-decoration: none; cursor: pointer; }
-        .qq-label { color: #4ade80; font-weight: bold; margin-right: 15px; font-size: 1.1rem; }
-        .qq-number { color: #fff; font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; }
-        .footer { text-align: center; color: #64748b; margin-top: 50px; font-size: 0.85rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>我是全杭州最忧郁的人</title>
+<style>
+body { margin:0; padding:0; background:#101c2e; color:#e2e8f0; font-family:sans-serif; overflow-x:hidden; }
+#c { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+.wrap { position:relative; z-index:1; max-width:600px; margin:0 auto; padding:40px 20px; }
+.title { font-size:1.8rem; font-weight:bold; margin-bottom:20px; padding-bottom:8px; border-bottom:3px solid #0a111a; color:#fff; line-height:1.5; }
+.sub { font-size:1rem; font-weight:normal; color:#94a3b8; display:inline-block; margin-top:5px; }
+ul { list-style:none; padding:0; font-size:1.1rem; line-height:1.8; color:#cbd5e1; }
+li { margin-bottom:15px; padding-left:20px; position:relative; }
+li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:1.5rem; top:2px; }
+.en { list-style:none; padding-left:0; color:#94a3b8; font-size:0.95rem; font-style:italic; }
+.skills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.tag { padding:6px 14px; border-radius:8px; font-size:0.9rem; font-weight:bold; color:white; }
+.c1 { background:linear-gradient(135deg, #1e3a8a, #3b82f6); }
+.c2 { background:linear-gradient(135deg, #00599c, #2b76b9); }
+.c3 { background:linear-gradient(135deg, #1e4a70, #3776ab); }
+.linux { font-size:1.05rem; font-weight:bold; margin:5px 0 20px; background:linear-gradient(90deg, #38bdf8, #4ade80); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-block; }
+.card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:20px; margin-top:10px; }
+.qq-a { display:flex; align-items:center; background:rgba(0,0,0,0.3); padding:15px; border-radius:8px; border-left:4px solid #4ade80; text-decoration:none; }
+.qq-a span:first-child { color:#4ade80; font-weight:bold; margin-right:15px; font-size:1.1rem; }
+.qq-a span:last-child { color:#fff; font-size:1.4rem; font-weight:bold; }
+</style>
 </head>
 <body>
-
-    <!-- 下雨层 -->
-    <div class="rain-container" id="rain-box"></div>
-
-    <!-- 你的页面内容 -->
-    <div class="container">
-        <h2 class="section-title">
-            我是全杭州最忧郁的人 
-            <br>
-            <span class="sub-title-text">（整个杭州都在放晴而我却在你的心里下雨）</span>
-        </h2>
-        
-        <ul class="profile-list">
-            <li>我是 cud，中国人，杭州人。
-                <ul class="sub-list">
-                    <li>I'm cud, a Chinese from Hangzhou.</li>
-                </ul>
-            </li>
-            <li>我是一个 15 岁的 teenager，我在上学。
-                <ul class="sub-list">
-                    <li>I'm a 15-year-old teenager, currently going to school.</li>
-                </ul>
-            </li>
-        </ul>
-
-        <br><br>
-
-        <h2 class="section-title">开发概况</h2>
-        <div class="skills">
-            <div class="skill-tag skill-c">C</div>
-            <div class="skill-tag skill-cpp">C++</div>
-            <div class="skill-tag skill-py">Python</div>
-        </div>
-        <div class="skill-note">会一点点 Linux</div>
-
-        <br><br>
-
-        <h2 class="section-title">联系方式</h2>
-        <div class="contact-card">
-            <p class="contact-text">复制以下数字可以来找我玩<br><span s
+<canvas id="c"></canvas>
+<div class="wrap">
+  <h2 class="title">我是全杭州最忧郁的人<br><span class="sub">（整个杭州都在放晴而我却在你的心里下雨）</span></h2>
+  <ul>
+    <li>我是 cud，中国人，杭州人。<ul class="en"><li>I'm cud, a Chinese from Hangzhou.</li></ul></li>
+    <li>我是一个 15 岁的 teenager，我在上学。<ul class="en"><li>I'm a 15-year-old teenager, currently going to school.</li></ul></li>
+  </ul>
+  <br><br>
+  <h2 class="title">开发概况</h2>
+  <div class="skills">
+    <div class="tag c1">C</div>
+    <div class="tag c2">C++</div>
+    <div class="tag c3">Python</div>
+  </div>
+  <div class="linux">会一点点 Linux</div>
+  <br><br>
+  <h2 class="title">联系方式</h2>
+  <div class="card">
+    <p style="color:#94a3b8;margin:0 0 15px 0;font-size:0.95rem;">复制以下数字可以来找我玩</p>
+    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq-a">
+      <span>QQ</span>
+      <span>3804856679</span>
+    </a>
+  </div>
+</div>
+<script>
+var c = document.getElementById('c'), x = c.getContext('2d'), w, h, r = [];
+function init() { w=c.width=innerWidth; h=c.height=innerHeight; }
+init();
+for(var i=0; i<50; i++) r.push({x:Math.random()*w, y:Math.random()*h, l:Math.random()*15+10, s:Math.random()*2+2, a:Math.random()*0.4+0.2});
+function draw() {
+  x.clearRect(0,0,w,h);
+  for(var i=0; i<r.length; i++) {
+    var d = r[i];
+    x.beginPath(); x.strokeStyle="rgba(160,210,255,"+d.a+")"; x.lineWidth=1.5;
+    x.moveTo(d.x, d.y); x.lineTo(d.x, d.y+d.l); x.stroke();
+    d.y += d.s;
+    if(d.y > h) { d.y = -d.l; d.x = Math.random()*w; }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+window.onresize = init;
+</script>
+</body>
+</html>
