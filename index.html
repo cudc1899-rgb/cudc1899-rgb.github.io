@@ -18,10 +18,10 @@
   .sub-list { list-style: none; padding-left: 0; color: #94a3b8; font-size: 0.95rem; font-style: italic; }
   .skill-tag { padding: 6px 14px; border-radius: 8px; background: #3776ab; color: white; font-weight: bold; display: inline-block; }
   .contact-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin-top: 10px; }
-  .contact-text { color: #94a3b8; margin-bottom: 15px; }
-  .qq-link { display: flex; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; text-decoration: none; }
+  .contact-text { color: #94a3b8; margin-bottom: 15px; font-size: 0.95rem; }
+  .qq-link { display: flex; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; text-decoration: none; cursor: pointer; }
   .qq-label { color: #4ade80; font-weight: bold; margin-right: 15px; font-size: 1.1rem; }
-  .qq-number { color: #fff; font-size: 1.4rem; font-weight: bold; }
+  .qq-number { color: #fff; font-size: 1.4rem; font-weight: bold; letter-spacing: 1px; user-select: text; }
   .footer { text-align: center; color: #64748b; margin-top: 50px; font-size: 0.85rem; }
 </style>
 </head>
@@ -51,11 +51,13 @@
   <!-- 👇 联系方式 -->
   <h2 class="section-title">联系方式</h2>
   <div class="contact-card">
-    <p class="contact-text">你可以在 QQ 上找我玩 (点击跳转)</p>
-    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq-link">
+    <p class="contact-text">复制以下数字可以来找我玩<br><span style="font-size:0.8rem; opacity:0.7;">(Copy the number below to find me)</span></p>
+    
+    <!-- 支持点击跳转，同时也支持长按复制数字 -->
+    <div class="qq-link" onclick="window.location.href='mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode'">
       <span class="qq-label">QQ</span>
       <span class="qq-number">3804856679</span>
-    </a>
+    </div>
   </div>
 
   <div class="footer">Copyright © 2026 cud</div>
