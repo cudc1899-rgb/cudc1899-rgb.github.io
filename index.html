@@ -3,31 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>cud 的主页</title>
+    <meta name="google" content="notranslate">
+    <title>我是全杭州最忧郁的人</title>
     <style>
-        /* --- 基础与背景 --- */
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: #101c2e; /* 深蓝纯色底 */
+            background-color: #101c2e; 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             overflow-x: hidden;
         }
 
-        /* 雨滴画布：固定在最底层 */
         #rainCanvas {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             z-index: 0;
             pointer-events: none;
         }
 
-        /* --- 内容区容器 --- */
         .container {
             position: relative;
             z-index: 1;
@@ -37,18 +35,28 @@
             color: #e2e8f0;
         }
 
-        /* --- 标题样式 (绿色下划线) --- */
+        /* 标题样式 */
         .section-title {
             font-size: 1.8rem;
             font-weight: 600;
             margin-bottom: 20px;
             padding-bottom: 8px;
-            border-bottom: 3px solid #4ade80;
-            display: inline-block;
+            border-bottom: 3px solid #0a111a; 
+            display: block; /* 改成 block 让换行更自然 */
             color: #fff;
+            line-height: 1.5;
         }
 
-        /* --- 个人简介列表 --- */
+        /* 👇 新增：括号里那句话的专属样式 */
+        .sub-title-text {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #94a3b8; /* 灰蓝色，显得更忧郁 */
+            margin-left: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
         .profile-list {
             list-style: none;
             padding: 0;
@@ -80,7 +88,6 @@
             font-style: italic;
         }
 
-        /* --- 开发概况 --- */
         .skills {
             display: flex;
             flex-wrap: wrap;
@@ -98,11 +105,8 @@
         }
         .skill-py { background-color: #3776ab; color: white; }
 
-        /* --- 联系方式 --- */
         .contact-card {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
             padding: 20px;
@@ -114,33 +118,32 @@
             margin-bottom: 15px;
         }
         
-        /* 👇 修改：把 QQ 框变成可以点击的链接按钮 */
         .qq-link {
             display: flex;
             align-items: center;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
             border-radius: 8px;
-            border-left: 3px solid #4ade80;
-            text-decoration: none; /* 去掉下划线 */
-            transition: background 0.3s, transform 0.2s;
+            border-left: 4px solid #4ade80;
+            text-decoration: none;
+            transition: background 0.3s;
         }
-        .qq-link:hover, .qq-link:active {
-            background: rgba(74, 222, 128, 0.1); /* 点击/悬停时微微变绿 */
-            transform: scale(0.98);
+        .qq-link:active {
+            background: rgba(74, 222, 128, 0.2);
         }
         .qq-label {
             color: #4ade80;
             font-weight: bold;
             margin-right: 15px;
+            font-size: 1.1rem;
         }
         .qq-number {
-            color: #fff;
-            font-size: 1.2rem;
+            color: #ffffff;
+            font-size: 1.4rem;
             letter-spacing: 1px;
+            font-weight: bold;
         }
 
-        /* 底部版权 */
         .footer {
             text-align: center; 
             color: #64748b; 
@@ -151,36 +154,37 @@
 </head>
 <body>
 
-    <!-- 下雨的背景特效 -->
     <canvas id="rainCanvas"></canvas>
 
-    <!-- 主页内容区 -->
     <div class="container">
         
-        <!-- 1. 个人简介 -->
-        <h2 class="section-title">我是全杭州最忧郁的人 🌧️</h2>
+        <!-- 👇 标题及新增的伤感文案 -->
+        <h2 class="section-title">
+            我是全杭州最忧郁的人 
+            <br>
+            <span class="sub-title-text">（整个杭州都在放晴而我却在你的心里下雨）</span>
+        </h2>
+        
         <ul class="profile-list">
             <li>我是 cud，中国人，杭州人。
                 <ul class="sub-list">
                     <li>I'm cud, a Chinese from Hangzhou.</li>
                 </ul>
             </li>
-            <li>我是一个 15 岁的入，我在上学。
+            <li>我是一个 15 岁的 teenager，我在上学。
                 <ul class="sub-list">
-                    <li>I'm a 15-year-old student, currently going to school.</li>
+                    <li>I'm a 15-year-old teenager, currently going to school.</li>
                 </ul>
             </li>
         </ul>
 
         <br><br>
 
-        <!-- 2. 开发概况 -->
-        <h2 class="section-title">开发概况 Development</h2>
+        <h2 class="section-title">开发概况</h2>
         <div class="skills">
             <div class="skill-tag skill-py">Python</div>
         </div>
 
         <br><br>
 
-        <!-- 3. 联系方式 -->
-        <h2 class="section-title">联系方式 Contact me</h2>
+        <h2 class="section-title">联系方
