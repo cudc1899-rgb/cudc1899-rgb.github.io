@@ -6,14 +6,10 @@
 <meta name="google" content="notranslate">
 <title>杭州第一忧郁</title>
 <style>
-/* 整个页面背景：上灰下蓝 */
-body { 
-  margin:0; padding:0; 
-  background: linear-gradient(to bottom, #2a323d 0%, #101c2e 60%, #0a111a 100%); 
-  color:#e2e8f0; font-family:sans-serif; overflow-x:hidden; 
-  background-attachment: fixed; 
-}
+/* 背景：上灰下蓝 */
+body { margin:0; padding:0; background: linear-gradient(to bottom, #2a323d 0%, #101c2e 60%, #0a111a 100%); color:#e2e8f0; font-family:sans-serif; overflow-x:hidden; background-attachment: fixed; }
 
+/* 全局下雨画布 */
 #c { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
 .wrap { position:relative; z-index:1; max-width:600px; margin:0 auto; padding:40px 20px; }
 .title { font-size:1.8rem; font-weight:bold; margin-bottom:20px; padding-bottom:8px; border-bottom:3px solid #0a111a; color:#fff; line-height:1.5; }
@@ -42,40 +38,39 @@ li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:
 .ct-value { background: #f43f5e; color: #fff; padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
 .ct-sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px; }
 
-/* 👇 核心修改：无缝大色板 */
-.rain-board {
-  display: flex;
-  width: 100%;
+/* 👇 核心修改：无边框纯下雨面板 */
+.rain-board { 
+  display: flex; 
+  width: 100%; 
   height: 120px; 
-  border-radius: 8px;
-  overflow: hidden;
-  /* 整体色板底色：上灰下蓝，没有断层 */
-  background: linear-gradient(to bottom, #4b5563 0%, #1e3a8a 100%);
-  padding: 6px;
-  gap: 3px; /* 格子之间的微小间距，形成网格感 */
+  border-radius: 12px; /* 保留圆角让它看起来像一整块屏幕 */
+  overflow: hidden; 
+  /* 上灰下蓝的渐变底色 */
+  background: linear-gradient(to bottom, #4b5563 0%, #1e3a8a 100%); 
+  /* 去掉了 padding 和 gap，让它变成一个无缝隙的整体 */
 }
 
-.board-col {
-  flex: 1;
-  position: relative;
-  background: rgba(0, 0, 0, 0.15); /* 内部暗色格子底纹 */
-  border-radius: 2px;
-  overflow: hidden;
+.board-col { 
+  flex: 1; 
+  position: relative; 
+  /* 去掉了格子底色和边框，完全透明 */
+  overflow: hidden; 
 }
 
-/* 下落的亮蓝色雨滴 */
-.rain-drop {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 25%; /* 雨滴长度 */
-  background: #60a5fa; /* 比底色更亮的蓝色 */
-  border-radius: 2px;
-  box-shadow: 0 0 8px #60a5fa; /* 发光效果 */
-  animation: fall-in-board linear infinite;
+/* 下落的雨滴线条（无边框版） */
+.rain-drop { 
+  position: absolute; 
+  left: 50%; /* 居中对齐 */
+  transform: translateX(-50%); 
+  width: 2px; /* 变成细细的雨丝 */
+  height: 30%; /* 稍微拉长一点 */
+  background: #60a5fa; /* 亮蓝色 */
+  border-radius: 2px; 
+  box-shadow: 0 0 6px #60a5fa; /* 发光效果 */
+  animation: fall linear infinite; 
 }
 
-@keyframes fall-in-board {
+@keyframes fall {
   0% { top: -30%; opacity: 1; }
   100% { top: 100%; opacity: 0; }
 }
@@ -121,8 +116,6 @@ li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:
     </div>
     <div class="ct-sub">Last Updated on 2026-11-2 00:00:00 UTC</div>
     
-    <!-- 纯无缝大色板 -->
-    <div class="rain-board" id="rainBoard"></div>
-  </div>
-
-  <div style="text-align: center; color: #64748b; margin-top:
+    <!-- 👇 无边框纯下雨面板（用 20 条随机分布的雨丝铺满） -->
+    <div class="rain-board">
+      <div class="board-col"><div class="rain-drop" style="
