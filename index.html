@@ -3,121 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>蓝调细雨</title>
+    <title>cud 的主页</title>
     <style>
+        /* --- 基础与背景 --- */
         html, body {
             margin: 0;
             padding: 0;
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            /* 👇 核心：蓝调时刻的渐变天空 */
-            background: linear-gradient(to bottom, #07111f 0%, #0d1e38 50%, #162d50 100%);
+            background-color: #101c2e; /* 深蓝纯色底 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
         }
-        canvas {
-            display: block;
+
+        /* 雨滴画布：永远在最底层 */
+        #rainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- 内容区容器 --- */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #e2e8f0; /* 灰白文字 */
+        }
+
+        /* --- 标题样式 (绿色下划线) --- */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #4ade80; /* 浅绿色下划线 */
+            display: inline-block;
+            color: #fff;
+        }
+
+        /* --- 个人简介列表 --- */
+        .profile-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+        .profile-list > li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+        /* 自定义小圆点 */
+        .profile-list > li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #4ade80;
+            font-size: 1.5rem;
+            line-height: 1;
+            top: 2px;
+        }
+        .sub-list {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 5px;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        /* --- 开发概况（只留Python） --- */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .skill-tag {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-py { background-color: #3776ab; color: white; }
+
+        /* --- 联系方式 --- */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 10px;
+        }
+        .contact-text {
+            color: #94a3b8;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .qq-box {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #4ade80;
+        }
+        .qq-label {
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .qq-number {
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* 底部版权 */
+        .footer {
+            text-align: center; 
+            color: #64748b; 
+            margin-top: 50px; 
+            font-size: 0.85rem;
         }
     </style>
 </head>
 <body>
 
+    <!-- 下雨的背景特效 -->
     <canvas id="rainCanvas"></canvas>
 
-    <script>
-        window.onload = function() {
-            const canvas = document.getElementById('rainCanvas');
-            const ctx = canvas.getContext('2d');
+    <!-- 主页内容区 -->
+    <div class="container">
+        
+        <!-- 1. 个人简介 -->
+        <h2 class="section-title">我是全杭州最忧郁的人</h2>
+        <ul class="profile-list">
+            <li>我是 cud，中国人，杭州人。
+                <ul class="sub-list">
+                    <li>I'm cud, a Chinese from Hangzhou.</li>
+                </ul>
+            </li>
+            <li>我是一个 15 岁的入，我在上学。
+                <ul class="sub-list">
+                    <li>I'm a 15-year-old student, currently going to school.</li>
+                </ul>
+            </li>
+        </ul>
 
-            let width = window.innerWidth;
-            let height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
+        <br><br>
 
-            // --- 3D 透视参数 ---
-            const horizonY = height * 0.35; 
-            const focalLength = 300;        
-            const cameraHeight = 150;       
+        <!-- 2. 开发概况 -->
+        <h2 class="section-title">开发概况 Development</h2>
+        <div class="skills">
+            <div class="skill-tag skill-py">Python</div>
+        </div>
 
-            function project(x, y, z) {
-                const scale = focalLength / z;
-                return {
-                    x: width / 2 + x * scale,
-                    y: horizonY + (cameraHeight - y) * scale,
-                    scale: scale
-                };
-            }
+        <br><br>
 
-            const drops = [];
-            const dropCount = 220; 
-
-            for (let i = 0; i < dropCount; i++) {
-                drops.push({
-                    x: (Math.random() - 0.5) * 3000,
-                    y: Math.random() * 2500,         
-                    z: Math.random() * 800 + 100,    
-                    length: 50,                      
-                    speed: Math.random() * 6 + 10,   
-                    fadeEndY: Math.random() * 800 
-                });
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-
-                for (let i = 0; i < drops.length; i++) {
-                    let d = drops[i];
-
-                    const p1 = project(d.x, d.y, d.z);
-                    const p2 = project(d.x, d.y + d.length, d.z);
-
-                    if (d.y > d.fadeEndY) {
-                        if (p1.y > -100 && p1.y < height + 100 && p1.x > -100 && p1.x < width + 100) {
-                            ctx.beginPath();
-                            
-                            const baseOpacity = Math.max(0, Math.min(1, (1000 - d.z) / 800));
-                            
-                            let fadeRatio = (d.y - d.fadeEndY) / 300; 
-                            fadeRatio = Math.min(1, Math.max(0, fadeRatio)); 
-                            
-                            // 👇 颜色调整：带有微光的冰蓝色，与背景形成对比
-                            ctx.strokeStyle = `rgba(160, 210, 255, ${baseOpacity * 0.9 * fadeRatio})`;
-                            
-                            ctx.lineWidth = Math.max(0.5, 1.2 * p1.scale); 
-                            ctx.lineCap = 'round';
-                            
-                            ctx.moveTo(p1.x, p1.y);
-                            ctx.lineTo(p2.x, p2.y); 
-                            ctx.stroke();
-                        }
-                    }
-
-                    d.y -= d.speed;
-
-                    if (d.y <= d.fadeEndY) {
-                        d.y = 2000 + Math.random() * 1500; 
-                        d.x = (Math.random() - 0.5) * 3000;
-                        d.z = Math.random() * 800 + 100;   
-                        d.fadeEndY = Math.random() * 800;  
-                    }
-                }
-
-                // 👇 新增：在地平线处添加一层极其微弱的曙光泛光（模拟太阳即将升起）
-                const dawnGlow = ctx.createRadialGradient(
-                    width / 2, height + 200, 50, 
-                    width / 2, height + 200, height * 0.8
-                );
-                dawnGlow.addColorStop(0, 'rgba(40, 80, 140, 0.2)'); // 淡淡的青蓝光晕
-                dawnGlow.addColorStop(1, 'rgba(7, 17, 31, 0)');
-                ctx.fillStyle = dawnGlow;
-                ctx.fillRect(0, 0, width, height);
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
-        };
-    </script>
-</body>
-</html>
+        <!-- 3. 联系方式 -->
+        <h2 class="section-title">联系方式 Contact me</h2>
+        <div class="contact-card">
+            <p class="contact-text">你可以在 QQ 上找我玩<br><span style="font-size:0.85rem;">(You can find me on QQ to hang out)</span></p>
+            <div class="qq-box">
+                <span class="qq-label">QQ</span>
+      
