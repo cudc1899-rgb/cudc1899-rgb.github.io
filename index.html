@@ -7,7 +7,9 @@
 <title>杭州第一忧郁</title>
 <style>
 body { margin:0; background:linear-gradient(to bottom, rgb(42,50,61) 0%, rgb(16,28,46) 100%); color:rgb(200,210,220); font-family:sans-serif; overflow-x:hidden; }
-#c { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+.rain-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; overflow: hidden; }
+.drop { position: absolute; top: -30px; width: 1px; height: 20px; background: rgba(160,210,255,0.4); animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translateY(0); } 100% { transform: translateY(110vh); } }
 .wrap { position:relative; z-index:1; max-width:600px; margin:0 auto; padding:40px 20px; }
 .title { font-size:1.6rem; font-weight:bold; border-bottom:3px solid rgb(10,17,26); color:#fff; padding-bottom:8px; line-height:1.5; }
 .sub { font-size:1rem; color:rgb(148,163,184); display:inline-block; margin-top:5px; font-weight:normal; }
@@ -30,46 +32,29 @@ li { margin-bottom:10px; }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="wrap">
-  <h2 class="title">杭州第一忧郁从不哭泣只是杭州经常下雨<br><span class="sub">（神在泪中行）</span></h2>
-  <ul>
-    <li>我是 cud，中国人，杭州人。<div class="en">I'm cud, a Chinese from Hangzhou.</div></li>
-    <li>我是一个 15 岁的青少年，我在上学。<div class="en">I'm a 15-year-old teenager, currently going to school.</div></li>
-  </ul>
+
+<div class="rain-layer">
+  <!-- 速度放慢：拉长到了 3.5s ~ 6.5s -->
+  <div class="drop" style="left:5%; animation-duration:4.5s; animation-delay:0s;"></div>
+  <div class="drop" style="left:15%; animation-duration:5.8s; animation-delay:-1.5s;"></div>
+  <div class="drop" style="left:25%; animation-duration:3.8s; animation-delay:-2.2s;"></div>
+  <div class="drop" style="left:35%; animation-duration:6.2s; animation-delay:-0.5s;"></div>
+  <div class="drop" style="left:45%; animation-duration:4.2s; animation-delay:-3s;"></div>
+  <div class="drop" style="left:55%; animation-duration:5.5s; animation-delay:-1s;"></div>
+  <div class="drop" style="left:65%; animation-duration:3.5s; animation-delay:-2.8s;"></div>
+  <div class="drop" style="left:75%; animation-duration:6s; animation-delay:-0.8s;"></div>
+  <div class="drop" style="left:85%; animation-duration:4.8s; animation-delay:-3.5s;"></div>
+  <div class="drop" style="left:95%; animation-duration:5.2s; animation-delay:-1.2s;"></div>
   
-  <h2 class="title">开发概况</h2>
-  <div>
-    <span class="tag c1">C</span><span class="tag c2">C++</span><span class="tag c3">Python</span>
-  </div>
-  <div class="linux">会一点点 Linux</div>
-  
-  <h2 class="title">联系方式</h2>
-  <div class="card">
-    <p style="margin:0; font-size:0.9rem; color:rgb(148,163,184)">复制以下数字可以来找我玩</p>
-    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq">
-      <span>QQ</span><span>3804856679</span>
-    </a>
-  </div>
-  
-  <h2 class="title">近期动态</h2>
-  <div class="card">
-    <div class="time-box"><span class="time-l">Code Time</span><span class="time-v">1,637 hrs 6 mins</span></div>
-    <p style="font-size:0.85rem; color:rgb(148,163,184); margin:0 0 15px 0;">Last Updated on 2026-11-2 00:00:00 UTC</p>
-    <div class="board">
-      <div class="pixel" style="left:10px;animation-duration:2.5s;"></div>
-      <div class="pixel" style="left:40px;animation-duration:3s;animation-delay:-1s;"></div>
-      <div class="pixel" style="left:80px;animation-duration:2.8s;animation-delay:-2s;"></div>
-      <div class="pixel" style="left:120px;animation-duration:3.2s;animation-delay:-0.5s;"></div>
-      <div class="pixel" style="left:160px;animation-duration:2.6s;animation-delay:-1.5s;"></div>
-      <div class="pixel" style="left:200px;animation-duration:3.5s;animation-delay:-0.2s;"></div>
-      <div class="pixel" style="left:240px;animation-duration:2.9s;animation-delay:-2.5s;"></div>
-      <div class="pixel" style="left:280px;animation-duration:3.1s;animation-delay:-1.2s;"></div>
-    </div>
-  </div>
-</div>
-<script>
-var c=document.getElementById('c'), x=c.getContext('2d'), w, h, r=[];
-function init(){ w=c.width=innerWidth; h=c.height=innerHeight; }
-init();
-for(var i=0; i<80; i++) r.push({x:Math.random()*w, y:Math.random()*h, l:Math.random()*20+10, s:Math.random()*2+2, 
+  <div class="drop" style="left:10%; animation-duration:5s; animation-delay:-2.5s;"></div>
+  <div class="drop" style="left:20%; animation-duration:4.1s; animation-delay:-0.3s;"></div>
+  <div class="drop" style="left:30%; animation-duration:6.5s; animation-delay:-1.8s;"></div>
+  <div class="drop" style="left:40%; animation-duration:3.9s; animation-delay:-4s;"></div>
+  <div class="drop" style="left:50%; animation-duration:5.6s; animation-delay:-0.7s;"></div>
+  <div class="drop" style="left:60%; animation-duration:4.4s; animation-delay:-3.2s;"></div>
+  <div class="drop" style="left:70%; animation-duration:6.1s; animation-delay:-1.5s;"></div>
+  <div class="drop" style="left:80%; animation-duration:4.9s; animation-delay:-2s;"></div>
+  <div class="drop" style="left:90%; animation-duration:5.3s; animation-delay:-0.4s;"></div>
+  <div class="drop" style="left:99%; animation-duration:3.7s; animation-delay:-3.8s;"></div>
+
+  <div class="drop" style="left:8%;
