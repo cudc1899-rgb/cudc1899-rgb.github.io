@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <title>杭州第一忧郁</title>
 <style>
-/* 背景：上灰下蓝 */
+/* 页面背景 */
 body { 
   margin:0; padding:0; 
   background: linear-gradient(to bottom, rgb(42, 50, 61) 0%, rgb(16, 28, 46) 60%, rgb(10, 17, 26) 100%); 
@@ -41,28 +41,41 @@ li::before { content:'•'; position:absolute; left:0; color:rgb(74, 222, 128); 
 .ct-value { background: rgb(244, 63, 94); color: rgb(255,255,255); padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
 .ct-sub { color: rgb(148, 163, 184); font-size: 0.85rem; margin-bottom: 15px; }
 
-/* 👇 色板：绝对纯垂直的下雨 */
-.rain-board { 
-  display: flex; width: 100%; height: 120px; border-radius: 12px; overflow: hidden; 
-  /* 纯正的上下渐变，没有任何斜线背景 */
-  background: linear-gradient(to bottom, rgb(75, 85, 99) 0%, rgb(30, 58, 138) 100%); 
+/* 👇 终极色板：暗蓝底色 + 1x1完美网格 */
+.pixel-board {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
   position: relative;
+  overflow: hidden;
+  /* 格子底层填满暗蓝色 */
+  background-color: rgb(15, 28, 55);
+  /* 画出网格线 */
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
-/* 垂直下落的雨丝 */
-.rain-drop { 
-  position: absolute; 
-  width: 2px; 
-  height: 30px; 
-  background: rgb(96, 165, 250); 
-  box-shadow: 0 0 8px rgb(96, 165, 250); 
-  border-radius: 2px;
-  animation: fall linear infinite; 
+/* 👇 明蓝色闪烁雨滴 */
+.pixel-rain {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: rgb(96, 165, 250); /* 明蓝色 */
+  box-shadow: 0 0 10px rgb(96, 165, 250); /* 发光 */
+  border-radius: 1px;
+  /* 开启 Chrome 硬件加速，防止动画被拦截或卡顿 */
+  will-change: transform, opacity;
+  animation: fallAndBlink linear infinite;
 }
 
-/* 垂直向下的动画 */
-@keyframes fall {
-  0% { transform: translateY(-40px); opacity: 1; }
+/* 垂直下落 + 透明度闪烁 */
+@keyframes fallAndBlink {
+  0% { transform: translateY(-20px); opacity: 0.3; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  90% { opacity: 0.4; }
   100% { transform: translateY(120px); opacity: 0; }
 }
 </style>
@@ -94,17 +107,4 @@ li::before { content:'•'; position:absolute; left:0; color:rgb(74, 222, 128); 
     <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq-a">
       <span>QQ</span>
       <span>3804856679</span>
-    </a>
-  </div>
-
-  <br><br>
-
-  <h2 class="title">近期动态</h2>
-  <div class="card activity-card">
-    <div class="code-time-box">
-      <span class="ct-label">Code Time</span>
-      <span class="ct-value">1,637 hrs 6 mins</span>
-    </div>
-    <div class="ct-sub">Last Updated on 2026-11-2 00:00:00 UTC</div>
-    
-    <!-- 👇 绝对垂直的雨丝 -->
+  
