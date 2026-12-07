@@ -8,41 +8,30 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 0; background: #101c2e; color: #e2e8f0; font-family: sans-serif; overflow-x: hidden; }
-  #rainCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
-  .container { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 40px 20px; }
   
+  #rainCanvas { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    z-index: 0; 
+    pointer-events: none; 
+  }
+  
+  .container { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 40px 20px; }
   .section-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 3px solid #0a111a; display: block; color: #fff; line-height: 1.5; }
   .sub-title { font-size: 1rem; font-weight: normal; color: #94a3b8; display: inline-block; margin-top: 5px; }
-  
   .profile-list { list-style: none; padding: 0; font-size: 1.1rem; line-height: 1.8; color: #cbd5e1; }
   .profile-list > li { margin-bottom: 15px; padding-left: 20px; position: relative; }
   .profile-list > li::before { content: '•'; position: absolute; left: 0; color: #4ade80; font-size: 1.5rem; top: 2px; }
   .sub-list { list-style: none; padding-left: 0; color: #94a3b8; font-size: 0.95rem; font-style: italic; }
-  
-  /* 技能标签渐变 */
   .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-  .skill-tag {
-    padding: 6px 14px; border-radius: 8px; font-size: 0.9rem;
-    font-weight: bold; display: inline-block; color: white;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-  }
+  .skill-tag { padding: 6px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: bold; display: inline-block; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
   .skill-c { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
   .skill-cpp { background: linear-gradient(135deg, #00599c, #2b76b9); }
   .skill-py { background: linear-gradient(135deg, #1e4a70, #3776ab); }
-
-  /* 👇 给 Linux 文字加上极客渐变色 */
-  .skill-note { 
-    font-size: 1.05rem; 
-    font-weight: bold;
-    margin-top: 5px; 
-    margin-bottom: 20px;
-    /* 从 Python 蓝渐变到极客绿 */
-    background: linear-gradient(90deg, #38bdf8, #4ade80); 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: inline-block;
-  }
-
+  .skill-note { font-size: 1.05rem; font-weight: bold; margin-top: 5px; margin-bottom: 20px; background: linear-gradient(90deg, #38bdf8, #4ade80); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
   .contact-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin-top: 10px; }
   .contact-text { color: #94a3b8; margin-bottom: 15px; font-size: 0.95rem; }
   .qq-link { display: flex; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; text-decoration: none; cursor: pointer; }
@@ -75,12 +64,10 @@
     <div class="skill-tag skill-cpp">C++</div>
     <div class="skill-tag skill-py">Python</div>
   </div>
-  <!-- 👇 Linux 文字 -->
   <div class="skill-note">会一点点 Linux</div>
 
   <br><br>
 
-  <!-- 👇 联系方式 -->
   <h2 class="section-title">联系方式</h2>
   <div class="contact-card">
     <p class="contact-text">复制以下数字可以来找我玩<br><span style="font-size:0.8rem; opacity:0.7;">(Copy the number below to find me)</span></p>
@@ -97,32 +84,40 @@
 <script>
   var canvas = document.getElementById('rainCanvas');
   var ctx = canvas.getContext('2d');
-  var w = canvas.width = window.innerWidth;
-  var h = canvas.height = window.innerHeight;
-  var drops = [];
+  var w, h;
+  var fadeStartY;
 
-  for (var i = 0; i < 45; i++) {
+  function resizeCanvas() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    fadeStartY = h * 0.8; 
+  }
+  resizeCanvas();
+
+  var drops = [];
+  // 👇 核心修改：数量从 140 暴降到 60，恢复忧郁呼吸感
+  var dropCount = 60; 
+
+  for (var i = 0; i < dropCount; i++) {
     drops.push({
       x: Math.random() * w,
       y: Math.random() * h,
-      l: Math.random() * 15 + 10,
-      s: Math.random() * 2 + 2.5,
-      a: Math.random() * 0.4 + 0.2
+      len: Math.random() * 20 + 10, 
+      speed: Math.random() * 2.5 + 2, 
+      maxAlpha: Math.random() * 0.4 + 0.2, 
+      alpha: Math.random() * 0.4 + 0.2
     });
   }
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
+
     for (var i = 0; i < drops.length; i++) {
       var d = drops[i];
-      ctx.beginPath();
-      ctx.strokeStyle = "rgba(160, 210, 255, " + d.a + ")";
-      ctx.lineWidth = 1;
-      ctx.moveTo(d.x, d.y);
-      ctx.lineTo(d.x, d.y + d.l);
-      ctx.stroke();
       
-      d.y += d.s;
-      if (d.y > h) {
-        d.y = -d.l;
-     
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(160, 210, 255, " + d.alpha + ")";
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'round';
+      
+      ctx.
