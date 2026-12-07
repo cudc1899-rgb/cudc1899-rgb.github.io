@@ -7,72 +7,63 @@
 <title>杭州第一忧郁</title>
 <style>
 /* 背景：上灰下蓝 */
-body { margin:0; padding:0; background: linear-gradient(to bottom, #2a323d 0%, #101c2e 60%, #0a111a 100%); color:#e2e8f0; font-family:sans-serif; overflow-x:hidden; background-attachment: fixed; }
+body { 
+  margin:0; padding:0; 
+  background: linear-gradient(to bottom, rgb(42, 50, 61) 0%, rgb(16, 28, 46) 60%, rgb(10, 17, 26) 100%); 
+  color:rgb(226, 232, 240); font-family:sans-serif; overflow-x:hidden; background-attachment: fixed; 
+}
 
-/* 全局下雨画布 */
 #c { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
 .wrap { position:relative; z-index:1; max-width:600px; margin:0 auto; padding:40px 20px; }
-.title { font-size:1.8rem; font-weight:bold; margin-bottom:20px; padding-bottom:8px; border-bottom:3px solid #0a111a; color:#fff; line-height:1.5; }
-.sub { font-size:1rem; font-weight:normal; color:#94a3b8; display:inline-block; margin-top:5px; }
-ul { list-style:none; padding:0; font-size:1.1rem; line-height:1.8; color:#cbd5e1; }
+.title { font-size:1.8rem; font-weight:bold; margin-bottom:20px; padding-bottom:8px; border-bottom:3px solid rgb(10, 17, 26); color:rgb(255,255,255); line-height:1.5; }
+.sub { font-size:1rem; font-weight:normal; color:rgb(148, 163, 184); display:inline-block; margin-top:5px; }
+ul { list-style:none; padding:0; font-size:1.1rem; line-height:1.8; color:rgb(203, 213, 225); }
 li { margin-bottom:15px; padding-left:20px; position:relative; }
-li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:1.5rem; top:2px; }
-.en { list-style:none; padding-left:0; color:#94a3b8; font-size:0.95rem; font-style:italic; }
+li::before { content:'•'; position:absolute; left:0; color:rgb(74, 222, 128); font-size:1.5rem; top:2px; }
+.en { list-style:none; padding-left:0; color:rgb(148, 163, 184); font-size:0.95rem; font-style:italic; }
 
 .skills { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
 .tag { padding:6px 14px; border-radius:8px; font-size:0.9rem; font-weight:bold; color:white; }
-.c1 { background:linear-gradient(135deg, #1e3a8a, #3b82f6); }
-.c2 { background:linear-gradient(135deg, #00599c, #2b76b9); }
-.c3 { background:linear-gradient(135deg, #1e4a70, #3776ab); }
-.linux { font-size:1.05rem; font-weight:bold; margin:5px 0 20px; background:linear-gradient(90deg, #38bdf8, #4ade80); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-block; }
+.c1 { background:linear-gradient(135deg, rgb(30, 58, 138), rgb(59, 130, 246)); }
+.c2 { background:linear-gradient(135deg, rgb(0, 89, 156), rgb(43, 118, 185)); }
+.c3 { background:linear-gradient(135deg, rgb(30, 74, 112), rgb(55, 118, 171)); }
+.linux { font-size:1.05rem; font-weight:bold; margin:5px 0 20px; background:linear-gradient(90deg, rgb(56, 189, 248), rgb(74, 222, 128)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-block; }
 
 .card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:20px; margin-top:10px; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-.qq-a { display:flex; align-items:center; background:rgba(0,0,0,0.3); padding:15px; border-radius:8px; border-left:4px solid #4ade80; text-decoration:none; }
-.qq-a span:first-child { color:#4ade80; font-weight:bold; margin-right:15px; font-size:1.1rem; }
-.qq-a span:last-child { color:#fff; font-size:1.4rem; font-weight:bold; }
+.qq-a { display:flex; align-items:center; background:rgba(0,0,0,0.3); padding:15px; border-radius:8px; border-left:4px solid rgb(74, 222, 128); text-decoration:none; }
+.qq-a span:first-child { color:rgb(74, 222, 128); font-weight:bold; margin-right:15px; font-size:1.1rem; }
+.qq-a span:last-child { color:rgb(255,255,255); font-size:1.4rem; font-weight:bold; }
 
 /* 近期动态卡片 */
 .activity-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 25px 20px; }
 .code-time-box { display: flex; align-items: center; background: rgba(0,0,0,0.2); border-radius: 6px; overflow: hidden; margin-bottom: 15px; }
-.ct-label { background: #374151; color: #d1d5db; padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
-.ct-value { background: #f43f5e; color: #fff; padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
-.ct-sub { color: #94a3b8; font-size: 0.85rem; margin-bottom: 15px; }
+.ct-label { background: rgb(55, 65, 81); color: rgb(209, 213, 219); padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
+.ct-value { background: rgb(244, 63, 94); color: rgb(255,255,255); padding: 5px 10px; font-size: 0.85rem; font-weight: bold; }
+.ct-sub { color: rgb(148, 163, 184); font-size: 0.85rem; margin-bottom: 15px; }
 
-/* 👇 核心修改：无边框纯下雨面板 */
+/* 👇 色板：绝对纯垂直的下雨 */
 .rain-board { 
-  display: flex; 
-  width: 100%; 
-  height: 120px; 
-  border-radius: 12px; /* 保留圆角让它看起来像一整块屏幕 */
-  overflow: hidden; 
-  /* 上灰下蓝的渐变底色 */
-  background: linear-gradient(to bottom, #4b5563 0%, #1e3a8a 100%); 
-  /* 去掉了 padding 和 gap，让它变成一个无缝隙的整体 */
+  display: flex; width: 100%; height: 120px; border-radius: 12px; overflow: hidden; 
+  /* 纯正的上下渐变，没有任何斜线背景 */
+  background: linear-gradient(to bottom, rgb(75, 85, 99) 0%, rgb(30, 58, 138) 100%); 
+  position: relative;
 }
 
-.board-col { 
-  flex: 1; 
-  position: relative; 
-  /* 去掉了格子底色和边框，完全透明 */
-  overflow: hidden; 
-}
-
-/* 下落的雨滴线条（无边框版） */
+/* 垂直下落的雨丝 */
 .rain-drop { 
   position: absolute; 
-  left: 50%; /* 居中对齐 */
-  transform: translateX(-50%); 
-  width: 2px; /* 变成细细的雨丝 */
-  height: 30%; /* 稍微拉长一点 */
-  background: #60a5fa; /* 亮蓝色 */
-  border-radius: 2px; 
-  box-shadow: 0 0 6px #60a5fa; /* 发光效果 */
+  width: 2px; 
+  height: 30px; 
+  background: rgb(96, 165, 250); 
+  box-shadow: 0 0 8px rgb(96, 165, 250); 
+  border-radius: 2px;
   animation: fall linear infinite; 
 }
 
+/* 垂直向下的动画 */
 @keyframes fall {
-  0% { top: -30%; opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  0% { transform: translateY(-40px); opacity: 1; }
+  100% { transform: translateY(120px); opacity: 0; }
 }
 </style>
 </head>
@@ -99,7 +90,7 @@ li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:
 
   <h2 class="title">联系方式</h2>
   <div class="card">
-    <p style="color:#94a3b8;margin:0 0 15px 0;font-size:0.95rem;">复制以下数字可以来找我玩</p>
+    <p style="color:rgb(148, 163, 184);margin:0 0 15px 0;font-size:0.95rem;">复制以下数字可以来找我玩</p>
     <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq-a">
       <span>QQ</span>
       <span>3804856679</span>
@@ -116,6 +107,4 @@ li::before { content:'•'; position:absolute; left:0; color:#4ade80; font-size:
     </div>
     <div class="ct-sub">Last Updated on 2026-11-2 00:00:00 UTC</div>
     
-    <!-- 👇 无边框纯下雨面板（用 20 条随机分布的雨丝铺满） -->
-    <div class="rain-board">
-      <div class="board-col"><div class="rain-drop" style="
+    <!-- 👇 绝对垂直的雨丝 -->
