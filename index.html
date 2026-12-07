@@ -1,190 +1,109 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="google" content="notranslate">
-    <title>我是全杭州最忧郁的人</title>
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #101c2e; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            overflow-x: hidden;
-        }
-
-        #rainCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            color: #e2e8f0;
-        }
-
-        /* 标题样式 */
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 3px solid #0a111a; 
-            display: block; /* 改成 block 让换行更自然 */
-            color: #fff;
-            line-height: 1.5;
-        }
-
-        /* 👇 新增：括号里那句话的专属样式 */
-        .sub-title-text {
-            font-size: 1rem;
-            font-weight: normal;
-            color: #94a3b8; /* 灰蓝色，显得更忧郁 */
-            margin-left: 5px;
-            display: inline-block;
-            margin-top: 5px;
-        }
-
-        .profile-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #cbd5e1;
-        }
-        .profile-list > li {
-            margin-bottom: 15px;
-            position: relative;
-            padding-left: 20px;
-        }
-        .profile-list > li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: #4ade80;
-            font-size: 1.5rem;
-            line-height: 1;
-            top: 2px;
-        }
-        .sub-list {
-            list-style: none;
-            padding-left: 0;
-            margin-top: 5px;
-            color: #94a3b8;
-            font-size: 0.95rem;
-            font-style: italic;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .skill-tag {
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .skill-py { background-color: #3776ab; color: white; }
-
-        .contact-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 10px;
-        }
-        .contact-text {
-            color: #94a3b8;
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
-        
-        .qq-link {
-            display: flex;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #4ade80;
-            text-decoration: none;
-            transition: background 0.3s;
-        }
-        .qq-link:active {
-            background: rgba(74, 222, 128, 0.2);
-        }
-        .qq-label {
-            color: #4ade80;
-            font-weight: bold;
-            margin-right: 15px;
-            font-size: 1.1rem;
-        }
-        .qq-number {
-            color: #ffffff;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-            font-weight: bold;
-        }
-
-        .footer {
-            text-align: center; 
-            color: #64748b; 
-            margin-top: 50px; 
-            font-size: 0.85rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="google" content="notranslate">
+<title>我是全杭州最忧郁的人</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #101c2e; color: #e2e8f0; font-family: sans-serif; overflow-x: hidden; }
+  #rainCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  .container { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+  .section-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 3px solid #0a111a; display: block; color: #fff; line-height: 1.5; }
+  .sub-title { font-size: 1rem; font-weight: normal; color: #94a3b8; display: inline-block; margin-top: 5px; }
+  .profile-list { list-style: none; padding: 0; font-size: 1.1rem; line-height: 1.8; color: #cbd5e1; }
+  .profile-list > li { margin-bottom: 15px; padding-left: 20px; position: relative; }
+  .profile-list > li::before { content: '•'; position: absolute; left: 0; color: #4ade80; font-size: 1.5rem; top: 2px; }
+  .sub-list { list-style: none; padding-left: 0; color: #94a3b8; font-size: 0.95rem; font-style: italic; }
+  .skill-tag { padding: 6px 14px; border-radius: 8px; background: #3776ab; color: white; font-weight: bold; display: inline-block; }
+  .contact-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; margin-top: 10px; }
+  .contact-text { color: #94a3b8; margin-bottom: 15px; }
+  .qq-link { display: flex; align-items: center; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; border-left: 4px solid #4ade80; text-decoration: none; }
+  .qq-label { color: #4ade80; font-weight: bold; margin-right: 15px; font-size: 1.1rem; }
+  .qq-number { color: #fff; font-size: 1.4rem; font-weight: bold; }
+  .footer { text-align: center; color: #64748b; margin-top: 50px; font-size: 0.85rem; }
+</style>
 </head>
 <body>
 
-    <canvas id="rainCanvas"></canvas>
+<canvas id="rainCanvas"></canvas>
 
-    <div class="container">
-        
-        <!-- 👇 标题及新增的伤感文案 -->
-        <h2 class="section-title">
-            我是全杭州最忧郁的人 
-            <br>
-            <span class="sub-title-text">（整个杭州都在放晴而我却在你的心里下雨）</span>
-        </h2>
-        
-        <ul class="profile-list">
-            <li>我是 cud，中国人，杭州人。
-                <ul class="sub-list">
-                    <li>I'm cud, a Chinese from Hangzhou.</li>
-                </ul>
-            </li>
-            <li>我是一个 15 岁的 teenager，我在上学。
-                <ul class="sub-list">
-                    <li>I'm a 15-year-old teenager, currently going to school.</li>
-                </ul>
-            </li>
-        </ul>
+<div class="container">
+  <h2 class="section-title">我是全杭州最忧郁的人 <br><span class="sub-title">（整个杭州都在放晴而我却在你的心里下雨）</span></h2>
+  
+  <ul class="profile-list">
+    <li>我是 cud，中国人，杭州人。
+      <ul class="sub-list"><li>I'm cud, a Chinese from Hangzhou.</li></ul>
+    </li>
+    <li>我是一个 15 岁的 teenager，我在上学。
+      <ul class="sub-list"><li>I'm a 15-year-old teenager, currently going to school.</li></ul>
+    </li>
+  </ul>
 
-        <br><br>
+  <br><br>
 
-        <h2 class="section-title">开发概况</h2>
-        <div class="skills">
-            <div class="skill-tag skill-py">Python</div>
-        </div>
+  <h2 class="section-title">开发概况</h2>
+  <div class="skill-tag">Python</div>
 
-        <br><br>
+  <br><br>
 
-        <h2 class="section-title">联系方
+  <!-- 👇 联系方式 -->
+  <h2 class="section-title">联系方式</h2>
+  <div class="contact-card">
+    <p class="contact-text">你可以在 QQ 上找我玩 (点击跳转)</p>
+    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq-link">
+      <span class="qq-label">QQ</span>
+      <span class="qq-number">3804856679</span>
+    </a>
+  </div>
+
+  <div class="footer">Copyright © 2026 cud</div>
+</div>
+
+<script>
+  var canvas = document.getElementById('rainCanvas');
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width = window.innerWidth;
+  var h = canvas.height = window.innerHeight;
+  var drops = [];
+
+  for (var i = 0; i < 45; i++) {
+    drops.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      l: Math.random() * 15 + 10,
+      s: Math.random() * 2 + 2.5,
+      a: Math.random() * 0.4 + 0.2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(160, 210, 255, " + d.a + ")";
+      ctx.lineWidth = 1;
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x, d.y + d.l);
+      ctx.stroke();
+      
+      d.y += d.s;
+      if (d.y > h) {
+        d.y = -d.l;
+        d.x = Math.random() * w;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  window.onresize = function() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+</script>
+
+</body>
+</html>
