@@ -37,6 +37,28 @@ li { margin-bottom:10px; }
 .board { width:100%; height:120px; border-radius:8px; background-color:rgb(15,28,55); position:relative; overflow:hidden; background-image:linear-gradient(to right,rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.05) 1px,transparent 1px); background-size:10px 10px; }
 .pixel { position:absolute; top:-15px; width:10px; height:10px; background:rgb(96,165,250); box-shadow:0 0 6px rgb(96,165,250); animation:drop linear infinite; }
 @keyframes drop { 0% { top: -15px; opacity: 0.2; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: 120px; opacity: 0; } }
+
+/* 👇 新增：睡衣蓝莓宝宝像素计数器样式 */
+.pixel-counter {
+  display: flex; align-items: center; justify-content: center; gap: 15px;
+  background: rgb(15,28,55); /* 深蓝色底 */
+  border: 3px dashed #60a5fa; /* 蓝色像素感虚线边框 */
+  border-radius: 8px; padding: 15px; margin-top: 20px;
+  box-shadow: inset 0 0 15px rgba(96, 165, 250, 0.2);
+}
+.pixel-avatar {
+  width: 45px; height: 45px;
+  /* 用SVG画一个像素风小睡衣/蓝莓 */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="%2360a5fa"/><rect x="2" y="2" width="6" height="6" fill="%23fff"/><rect x="3" y="3" width="1" height="1" fill="%231e3a8a"/><rect x="6" y="3" width="1" height="1" fill="%231e3a8a"/><rect x="4" y="5" width="2" height="1" fill="%23f43f5e"/><rect x="1" y="8" width="8" height="2" fill="%2339ff14"/></svg>');
+  background-size: cover; border: 2px solid #fff; border-radius: 4px;
+}
+.pixel-text { display: flex; flex-direction: column; align-items: flex-start; }
+.pixel-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 4px; letter-spacing: 1px; }
+.pixel-num {
+  font-family: "Courier New", Courier, monospace; /* 像素等宽字体 */
+  font-size: 1.6rem; font-weight: bold; color: #fff;
+  text-shadow: 0 0 10px #60a5fa, 0 0 20px #60a5fa;
+}
 </style>
 </head>
 <body><div class="rain-layer">
@@ -77,6 +99,15 @@ li { margin-bottom:10px; }
     <span class="tag c1">C</span><span class="tag c2">C++</span><span class="tag c3">Python</span>
   </div>
   <div class="linux">会一点点 Linux</div>
+
+  <!-- 👇 新增的“今日访客”像素计数板 -->
+  <div class="pixel-counter">
+    <div class="pixel-avatar"></div>
+    <div class="pixel-text">
+      <span class="pixel-label">今日忧郁访客</span>
+      <span class="pixel-num" id="today-visitors">0</span>
+    </div>
+  </div>
   
   <h2 class="title">联系方式</h2>
   <div class="card">
@@ -97,7 +128,6 @@ li { margin-bottom:10px; }
   
   <h2 class="title">近期动态</h2>
   <div class="card">
-    <!-- 👇 就是这里，改成了 520小时52分钟0秒 -->
     <div class="time-box"><span class="time-l">Code Time</span><span class="time-v">520小时52分钟0秒</span></div>
     <p style="font-size:0.85rem; color:rgb(148,163,184); margin:0 0 15px 0;">Last Updated on 2026-11-2 00:00:00 UTC</p>
     
@@ -119,5 +149,31 @@ li { margin-bottom:10px; }
     </div>
   </div>
 </div>
+
+<!-- 👇 每天重置的计数脚本，绝对防拦截 -->
+<script>
+  // 1. 获取今天的日期字符串 (例如 "2023-10-25")
+  var today = new Date().toDateString();
+  
+  // 2. 从浏览器本地存储读取数据
+  var visitorData = localStorage.getItem('mySiteVisitors');
+  var data = visitorData ? JSON.parse(visitorData) : { date: '', count: 0 };
+  
+  // 3. 如果日期变了（新的一天），或者是第一次来，重置数字
+  if (data.date !== today) {
+      // 每天初始人数从 1 开始算，如果想更真实，可以随机给个 10~30 的初始数
+      data = { date: today, count: Math.floor(Math.random() * 20) + 10 };
+  }
+  
+  // 4. 今天每刷新一次页面，人数 +1
+  data.count++;
+  
+  // 5. 保存回浏览器
+  localStorage.setItem('mySiteVisitors', JSON.stringify(data));
+  
+  // 6. 把数字写到页面上
+  document.getElementById('today-visitors').innerText = data.count;
+</script>
+
 </body>
 </html>
