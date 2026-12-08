@@ -23,8 +23,6 @@ li { margin-bottom:10px; }
 .qq { display:flex; align-items:center; justify-content:space-between; background:rgba(0,0,0,0.3); padding:12px 15px; border-radius:8px; text-decoration:none; margin-top:10px;}
 .qq span:first-child { font-weight:bold; font-size:1.2rem; }
 .qq span:last-child { font-size:1.2rem; font-weight:bold; }
-
-/* 👇 更新了新的平台发光颜色 */
 .fb { border-left:4px solid #1877F2; }
 .fb span { color: #1877F2; text-shadow: 0 0 8px #1877F2, 0 0 15px #1877F2; }
 .yt { border-left:4px solid #FF0000; }
@@ -33,7 +31,6 @@ li { margin-bottom:10px; }
 .gh span { color: #39ff14; text-shadow: 0 0 8px #39ff14, 0 0 15px #39ff14; }
 .tw { border-left:4px solid #1DA1F2; }
 .tw span { color: #1DA1F2; text-shadow: 0 0 8px #1DA1F2; }
-
 .time-box { display:flex; align-items:center; background:rgba(0,0,0,0.2); border-radius:6px; margin-bottom:15px; overflow:hidden; }
 .time-l { background:rgb(55,65,81); color:rgb(209,213,219); padding:5px 10px; font-size:0.85rem; }
 .time-v { background:rgb(244,63,94); color:#fff; padding:5px 10px; font-size:0.85rem; font-weight:bold; }
@@ -84,21 +81,15 @@ li { margin-bottom:10px; }
   <h2 class="title">联系方式</h2>
   <div class="card">
     <p style="margin:0; font-size:0.9rem; color:rgb(148,163,184)">找到我的方式：</p>
-    
-    <!-- 👇 Facebook（如果你有自己的主页链接，替换掉 href 里的网址即可） -->
     <a href="https://www.facebook.com/" target="_blank" class="qq fb">
       <span>Facebook</span><span>↗</span>
     </a>
-
-    <!-- 👇 YouTube（已经用你截图里的 @udc-j7n 生成了频道链接） -->
     <a href="https://www.youtube.com/@udc-j7n" target="_blank" class="qq yt">
       <span>YouTube</span><span>↗</span>
     </a>
-    
     <a href="https://github.com/cudc1899-rgb" target="_blank" class="qq gh">
       <span>GitHub</span><span>↗</span>
     </a>
-    
     <a href="https://twitter.com/cude4xo" target="_blank" class="qq tw">
       <span>Twitter</span><span>↗</span>
     </a>
@@ -106,7 +97,8 @@ li { margin-bottom:10px; }
   
   <h2 class="title">近期动态</h2>
   <div class="card">
-    <div class="time-box"><span class="time-l">Code Time</span><span class="time-v">1,637 hrs 6 mins</span></div>
+    <!-- 👇 就是这里，改成了 520小时52分钟0秒 -->
+    <div class="time-box"><span class="time-l">Code Time</span><span class="time-v">520小时52分钟0秒</span></div>
     <p style="font-size:0.85rem; color:rgb(148,163,184); margin:0 0 15px 0;">Last Updated on 2026-11-2 00:00:00 UTC</p>
     
     <div class="board">
