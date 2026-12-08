@@ -8,7 +8,7 @@
 <style>
 body { margin:0; background:linear-gradient(to bottom, rgb(42,50,61) 0%, rgb(16,28,46) 100%); color:rgb(200,210,220); font-family:sans-serif; overflow-x:hidden; }
 .rain-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; overflow: hidden; }
-.drop { position: absolute; top: -30px; width: 2px; height: 25px; background: rgba(160,210,255,0.5); animation: fall linear infinite; }
+.drop { position: absolute; top: -30px; width: 1px; height: 20px; background: rgba(160,210,255,0.4); animation: fall linear infinite; }
 @keyframes fall { 0% { transform: translateY(0); } 100% { transform: translateY(110vh); } }
 .wrap { position:relative; z-index:1; max-width:600px; margin:0 auto; padding:40px 20px; }
 .title { font-size:1.6rem; font-weight:bold; border-bottom:3px solid rgb(10,17,26); color:#fff; padding-bottom:8px; line-height:1.5; }
@@ -20,11 +20,18 @@ li { margin-bottom:10px; }
 .c1 { background:rgb(30,58,138); } .c2 { background:rgb(0,89,156); } .c3 { background:rgb(55,118,171); }
 .linux { font-weight:bold; margin:10px 0; background:linear-gradient(90deg, rgb(56,189,248), rgb(74,222,128)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:inline-block; }
 .card { background:rgba(255,255,255,0.05); border-radius:10px; padding:20px; margin-top:20px; }
-.qq { display:flex; align-items:center; background:rgba(0,0,0,0.3); padding:15px; border-radius:8px; border-left:4px solid rgb(74,222,128); text-decoration:none; color:#fff; margin-top:10px;}
-.qq span:first-child { color:rgb(74,222,128); font-weight:bold; margin-right:15px; }
-.qq span:last-child { font-size:1.3rem; font-weight:bold; }
+.qq { display:flex; align-items:center; background:rgba(0,0,0,0.3); padding:12px 15px; border-radius:8px; text-decoration:none; color:#fff; margin-top:10px;}
+.qq span:first-child { font-weight:bold; margin-right:15px; }
+.qq span:last-child { font-size:1.2rem; font-weight:bold; }
+
+/* 各种链接的专属颜色 */
+.qq-qq { border-left:4px solid rgb(74,222,128); }
+.qq-qq span:first-child { color:rgb(74,222,128); }
 .gh { border-left:4px solid #39ff14; justify-content:space-between; }
-.gh-arrow { color: #39ff14; font-size: 1.5rem; font-weight: bold; text-shadow: 0 0 8px #39ff14, 0 0 15px #39ff14; }
+.gh span { color: #39ff14; font-size: 1.2rem; text-shadow: 0 0 8px #39ff14, 0 0 15px #39ff14; }
+.tw { border-left:4px solid #1DA1F2; justify-content:space-between; }
+.tw span { color: #1DA1F2; font-size: 1.2rem; }
+
 .time-box { display:flex; align-items:center; background:rgba(0,0,0,0.2); border-radius:6px; margin-bottom:15px; overflow:hidden; }
 .time-l { background:rgb(55,65,81); color:rgb(209,213,219); padding:5px 10px; font-size:0.85rem; }
 .time-v { background:rgb(244,63,94); color:#fff; padding:5px 10px; font-size:0.85rem; font-weight:bold; }
@@ -34,27 +41,49 @@ li { margin-bottom:10px; }
 </style>
 </head>
 <body><div class="rain-layer">
-  <div class="drop" style="left:5%; animation-duration:4.5s;"></div>
-  <div class="drop" style="left:15%; animation-duration:5.8s;"></div>
-  <div class="drop" style="left:25%; animation-duration:3.8s;"></div>
-  <div class="drop" style="left:35%; animation-duration:6.2s;"></div>
-  <div class="drop" style="left:45%; animation-duration:4.2s;"></div>
-  <div class="drop" style="left:55%; animation-duration:5.5s;"></div>
-  <div class="drop" style="left:65%; animation-duration:3.5s;"></div>
-  <div class="drop" style="left:75%; animation-duration:6s;"></div>
-  <div class="drop" style="left:85%; animation-duration:4.8s;"></div>
-  <div class="drop" style="left:95%; animation-duration:5.2s;"></div>
-  <div class="drop" style="left:10%; animation-duration:5s;"></div>
-  <div class="drop" style="left:20%; animation-duration:4.1s;"></div>
-  <div class="drop" style="left:30%; animation-duration:6.5s;"></div>
-  <div class="drop" style="left:40%; animation-duration:3.9s;"></div>
-  <div class="drop" style="left:50%; animation-duration:5.6s;"></div>
-  <div class="drop" style="left:60%; animation-duration:4.4s;"></div>
-  <div class="drop" style="left:70%; animation-duration:6.1s;"></div>
-  <div class="drop" style="left:80%; animation-duration:4.9s;"></div>
-  <div class="drop" style="left:90%; animation-duration:5.3s;"></div>
-  <div class="drop" style="left:99%; animation-duration:3.7s;"></div>
+  <div class="drop" style="left:2%;animation-duration:3.5s;animation-delay:-0.2s;"></div>
+  <div class="drop" style="left:5%;animation-duration:4.8s;animation-delay:-2.5s;"></div>
+  <div class="drop" style="left:9%;animation-duration:3.2s;animation-delay:-1.8s;"></div>
+  <div class="drop" style="left:13%;animation-duration:5.2s;animation-delay:-0.5s;"></div>
+  <div class="drop" style="left:17%;animation-duration:3.8s;animation-delay:-3.1s;"></div>
+  <div class="drop" style="left:21%;animation-duration:4.1s;animation-delay:-1.2s;"></div>
+  <div class="drop" style="left:25%;animation-duration:3.6s;animation-delay:-4.5s;"></div>
+  <div class="drop" style="left:29%;animation-duration:4.9s;animation-delay:-0.8s;"></div>
+  <div class="drop" style="left:33%;animation-duration:3.3s;animation-delay:-2.2s;"></div>
+  <div class="drop" style="left:37%;animation-duration:5.5s;animation-delay:-1.5s;"></div>
+  <div class="drop" style="left:41%;animation-duration:3.9s;animation-delay:-3.8s;"></div>
+  <div class="drop" style="left:45%;animation-duration:4.2s;animation-delay:-0.1s;"></div>
+  <div class="drop" style="left:49%;animation-duration:3.4s;animation-delay:-2.8s;"></div>
+  <div class="drop" style="left:53%;animation-duration:5.1s;animation-delay:-1.1s;"></div>
+  <div class="drop" style="left:57%;animation-duration:3.7s;animation-delay:-4.2s;"></div>
+  <div class="drop" style="left:61%;animation-duration:4.5s;animation-delay:-0.6s;"></div>
+  <div class="drop" style="left:65%;animation-duration:3.1s;animation-delay:-2.9s;"></div>
+  <div class="drop" style="left:69%;animation-duration:5.4s;animation-delay:-1.7s;"></div>
+  <div class="drop" style="left:73%;animation-duration:3.8s;animation-delay:-3.6s;"></div>
+  <div class="drop" style="left:77%;animation-duration:4.6s;animation-delay:-0.3s;"></div>
+  <div class="drop" style="left:81%;animation-duration:3.5s;animation-delay:-2.1s;"></div>
+  <div class="drop" style="left:85%;animation-duration:5.3s;animation-delay:-1.4s;"></div>
+  <div class="drop" style="left:89%;animation-duration:3.9s;animation-delay:-4.8s;"></div>
+  <div class="drop" style="left:93%;animation-duration:4.3s;animation-delay:-0.9s;"></div>
+  <div class="drop" style="left:97%;animation-duration:3.6s;animation-delay:-2.6s;"></div>
+  <div class="drop" style="left:7%;animation-duration:4.7s;animation-delay:-3.3s;"></div>
+  <div class="drop" style="left:19%;animation-duration:3.2s;animation-delay:-0.4s;"></div>
+  <div class="drop" style="left:31%;animation-duration:5.6s;animation-delay:-1.9s;"></div>
+  <div class="drop" style="left:43%;animation-duration:3.7s;animation-delay:-4.1s;"></div>
+  <div class="drop" style="left:55%;animation-duration:4.1s;animation-delay:-0.7s;"></div>
+  <div class="drop" style="left:67%;animation-duration:3.4s;animation-delay:-2.4s;"></div>
+  <div class="drop" style="left:79%;animation-duration:5s;animation-delay:-1.6s;"></div>
+  <div class="drop" style="left:91%;animation-duration:3.8s;animation-delay:-3.9s;"></div>
+  <div class="drop" style="left:11%;animation-duration:4.4s;animation-delay:-1.3s;"></div>
+  <div class="drop" style="left:23%;animation-duration:3.3s;animation-delay:-2.7s;"></div>
+  <div class="drop" style="left:35%;animation-duration:5.2s;animation-delay:-0.2s;"></div>
+  <div class="drop" style="left:47%;animation-duration:4s;animation-delay:-3.4s;"></div>
+  <div class="drop" style="left:59%;animation-duration:3.5s;animation-delay:-1s;"></div>
+  <div class="drop" style="left:71%;animation-duration:4.8s;animation-delay:-4.6s;"></div>
+  <div class="drop" style="left:83%;animation-duration:3.1s;animation-delay:-2s;"></div>
+  <div class="drop" style="left:95%;animation-duration:5.7s;animation-delay:-0.8s;"></div>
 </div>
+
 <div class="wrap">
   <h2 class="title">杭州第一忧郁从不哭泣只是杭州经常下雨<br><span class="sub">（神在泪中行）</span></h2>
   <ul>
@@ -68,35 +97,24 @@ li { margin-bottom:10px; }
   <div class="linux">会一点点 Linux</div>
   <h2 class="title">联系方式</h2>
   <div class="card">
-    <p style="margin:0; font-size:0.9rem; color:rgb(148,163,184)">复制以下数字可以来找我玩</p>
-    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq">
+    <p style="margin:0; font-size:0.9rem; color:rgb(148,163,184)">找到我的方式：</p>
+    
+    <!-- QQ -->
+    <a href="mqqapi://card/show_pslcard?src_type=internal&version=1&uin=3804856679&card_type=person&source=qrcode" class="qq qq-qq">
       <span>QQ</span><span>3804856679</span>
     </a>
+    
+    <!-- GitHub -->
     <a href="https://github.com/cudc1899-rgb" target="_blank" class="qq gh">
-      <span>GitHub</span><span class="gh-arrow">↗</span>
+      <span>GitHub</span><span>↗</span>
     </a>
+
+    <!-- Twitter -->
+    <a href="https://twitter.com/yaojiale7067" target="_blank" class="qq tw">
+      <span>Twitter</span><span>↗</span>
+    </a>
+
   </div>
   <h2 class="title">近期动态</h2>
   <div class="card">
-    <div class="time-box"><span class="time-l">Code Time</span><span class="time-v">1,637 hrs 6 mins</span></div>
-    <p style="font-size:0.85rem; color:rgb(148,163,184); margin:0 0 15px 0;">Last Updated on 2026-11-2 00:00:00 UTC</p>
-    <div class="board">
-      <div class="pixel" style="left:10px; animation-duration:4.5s;"></div>
-      <div class="pixel" style="left:30px; animation-duration:5.5s;"></div>
-      <div class="pixel" style="left:50px; animation-duration:4.8s;"></div>
-      <div class="pixel" style="left:80px; animation-duration:6s;"></div>
-      <div class="pixel" style="left:100px; animation-duration:4.2s;"></div>
-      <div class="pixel" style="left:120px; animation-duration:5.8s;"></div>
-      <div class="pixel" style="left:140px; animation-duration:4.9s;"></div>
-      <div class="pixel" style="left:160px; animation-duration:5.1s;"></div>
-      <div class="pixel" style="left:180px; animation-duration:4.4s;"></div>
-      <div class="pixel" style="left:200px; animation-duration:5.3s;"></div>
-      <div class="pixel" style="left:220px; animation-duration:4.7s;"></div>
-      <div class="pixel" style="left:240px; animation-duration:5.6s;"></div>
-      <div class="pixel" style="left:260px; animation-duration:4.5s;"></div>
-      <div class="pixel" style="left:280px; animation-duration:5.4s;"></div>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+    <div class="time-box"><span class="time-l">Code Time</
